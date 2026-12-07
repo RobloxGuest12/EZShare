@@ -3,160 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#007bff">
+<meta name="theme-color" content="#6366f1">
 <title>EZShare</title>
 <link rel="manifest" href="/manifest.json">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: #f5f7fa;
-    color: #1a1a1a;
-    line-height: 1.4;
-  }
-  header {
-    background: #007bff;
-    color: #fff;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  }
-  .app-name { font-weight: 700; font-size: 1.25rem; letter-spacing: 0.5px; }
-  .device-badge {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.85rem;
-    background: rgba(255,255,255,0.15);
-    padding: 4px 10px;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.3);
-  }
-  .status-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #e74c3c;
-    box-shadow: 0 0 0 rgba(0,0,0,0);
-    animation: pulse 2s infinite;
-  }
-  .status-dot.online { background: #2ecc71; }
-  @keyframes pulse {
-    0% { transform: scale(0.95); opacity: 0.7; }
-    70% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(0.95); opacity: 0.7; }
-  }
-  .tabs {
-    display: flex;
-    background: #fff;
-    border-bottom: 1px solid #ddd;
-  }
-  .tab {
-    flex: 1;
-    padding: 14px;
-    text-align: center;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: #666;
-    background: #fff;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .tab.active { color: #007bff; border-bottom: 3px solid #007bff; background: #f0f7ff; }
-  main { padding: 16px; display: flex; flex-direction: column; gap: 16px; height: calc(100% - 140px); overflow-y: auto; }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  h2 { font-size: 1rem; margin-bottom: 10px; color: #333; display: flex; align-items: center; gap: 8px; }
-  .card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 14px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    border: 1px solid #eee;
-  }
-  .empty {
-    text-align: center;
-    padding: 30px 16px;
-    color: #888;
-  }
-  .empty span { font-size: 2rem; display: block; margin-bottom: 8px; }
-  /* devices list (Send tab) */
-  #devices-list { display: flex; flex-direction: column; gap: 8px; }
-  .device {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 10px;
-    background: #f8f9fa;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.15s;
-  }
-  .device:active { background: #e7f1ff; transform: scale(0.98); }
-  .device.selected { background: #dbeafe; border-color: #007bff; }
-  .device-icon { font-size: 1.5rem; width: 34px; text-align: center; }
-  .device-info { flex: 1; }
-  .device-name { font-weight: 600; font-size: 0.95rem; }
-  .device-meta { font-size: 0.78rem; color: #666; margin-top: 2px; }
-  /* receive list */
-  #receive-list { display: flex; flex-direction: column; gap: 10px; }
-  .file-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid #eee;
-  }
-  .file-icon { font-size: 1.6rem; }
-  .file-info { flex: 1; }
-  .file-name { font-weight: 600; }
-  .file-sender { font-size: 0.82rem; color: #666; margin-top: 2px; }
-  .file-meta { font-size: 0.78rem; color: #888; margin-left: 8px; }
-  button.download {
-    background: #007bff;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-weight: 600;
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
-  button.download:active { background: #0056b3; }
-  button.download:disabled { opacity: 0.5; cursor: not-allowed; }
-  /* file picker */
-  #fileInput { display: none; }
-  /* toast */
-  #toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(120px);
-    background: #222;
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    transition: transform 0.3s;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  #toast.show { transform: translateX(-50%) translateY(0); }
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header>
   <div class="app-name">EZShare</div>
+
+  <div class="identity-card card">
+    <div class="identity-label">You are</div>
+    <div class="identity-name">
+      <span id="myNameDisplay">👤 Loading…</span>
+    </div>
+    <div class="identity-meta" id="myMetaDisplay">#000 &bull; Offline</div>
+
+    <div class="name-editor">
+      <input type="text" id="deviceNameInput" placeholder="Change your device name" maxlength="24">
+      <button class="save-name" id="saveNameBtn">Save</button>
+    </div>
+  </div>
+
   <div class="device-badge">
     <span class="status-dot" id="statusDot"></span>
     <span id="statusText">Offline</span>
@@ -173,7 +41,7 @@
   <section id="panel-send" class="panel active">
     <h2>📤 Send</h2>
     <div class="card">
-      <div style="margin-bottom: 10px; font-size: 0.8rem; color: #555;">Devices on your network</div>
+      <div style="margin-bottom: 10px; font-size: 0.8rem; color: var(--text-muted);">Devices on your network</div>
       <div id="devices-list"></div>
     </div>
   </section>
@@ -215,25 +83,32 @@
 
   const deviceType = detectDevice();
   const deviceId = String(Math.floor(100 + Math.random() * 900)); // random 3-digit id
-  const deviceName = `${deviceType} ${deviceId}`;
+  let deviceName = `${deviceType} ${deviceId}`;
 
-  document.getElementById('statusText').textContent = `${deviceType} #${deviceId}`;
-  document.getElementById('statusDot').classList.add('online');
+  const myNameDisplay = document.getElementById('myNameDisplay');
+  const myMetaDisplay = document.getElementById('myMetaDisplay');
+  const deviceNameInput = document.getElementById('deviceNameInput');
+  const saveNameBtn = document.getElementById('saveNameBtn');
 
-  /* ---------- state ---------- */
+  function updateIdentityUI() {
+    myNameDisplay.textContent = deviceName;
+    myMetaDisplay.textContent = `#${deviceId} &bull; ${deviceType}`;
+  }
+  updateIdentityUI();
+
+  /* ---------- ws ---------- */
   let ws = null;
   let myIp = null;
   let targetId = null;
   const incoming = []; // files for this device
 
-  /* ---------- ws ---------- */
   function connect() {
     const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     ws = new WebSocket(`${protocol}//${location.host}/ws`);
     ws.binaryType = 'arraybuffer';
 
     ws.onopen = () => {
-      ws.send(JSON.stringify({ action: 'register', id: deviceId, name: deviceName, type: deviceType }));
+      register();
     };
     ws.onmessage = (event) => {
       if (typeof event.data === 'string') {
@@ -249,11 +124,15 @@
     };
   }
 
+  function register() {
+    ws.send(JSON.stringify({ action: 'register', id: deviceId, name: deviceName, type: deviceType }));
+  }
+
   function setStatus(text) {
     const dot = document.getElementById('statusDot');
     const span = document.getElementById('statusText');
     span.textContent = text;
-    dot.classList.toggle('online', text === 'Online' || /#\d/.test(text));
+    dot.classList.toggle('online', text !== 'Offline');
   }
 
   function handle(msg) {
@@ -281,6 +160,24 @@
   }
 
   connect();
+
+  /* ---------- rename device ---------- */
+  deviceNameInput.value = deviceName;
+
+  saveNameBtn.addEventListener('click', () => {
+    const newName = deviceNameInput.value.trim();
+    if (!newName || newName === deviceName) return;
+    deviceName = newName;
+    updateIdentityUI();
+    if (ws && ws.readyState === ws.OPEN) {
+      register();
+    }
+    showToast('✏️', `Name changed to ${escapeHtml(deviceName)}`);
+  });
+
+  deviceNameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') saveNameBtn.click();
+  });
 
   /* ---------- send tab ---------- */
   function renderDevices(devices) {
@@ -376,7 +273,6 @@
 
   window.downloadFile = async (fileId, fileName) => {
     const lastErr = [];
-    // Method 1: fetch as blob + anchor click (keeps you on the page)
     try {
       const res = await fetch(`/download/${fileId}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`Server returned HTTP ${res.status}`);
@@ -393,7 +289,6 @@
     } catch (err) {
       lastErr.push('blob: ' + err.message);
     }
-    // Method 2: open in a new tab (browsers that block anchor clicks)
     try {
       const win = window.open(`/download/${fileId}`, '_blank');
       if (!win) throw new Error('Popup blocked');
@@ -401,7 +296,6 @@
     } catch (err) {
       lastErr.push('open: ' + err.message);
     }
-    // Method 3: direct navigation (last resort)
     try {
       window.location.href = `/download/${fileId}`;
       return;
